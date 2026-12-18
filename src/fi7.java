@@ -1,14 +1,13 @@
-
+import java.util.Locale;
 import java.util.Scanner;
 
-class Student {
+class ExamStudent {
     String name;
     int mathScore;
     int physicsScore;
     int chemistryScore;
 
-    Student(String name, int mathScore,
-            int physicsScore, int chemistryScore) {
+    ExamStudent(String name, int mathScore, int physicsScore, int chemistryScore) {
         this.name = name;
         this.mathScore = mathScore;
         this.physicsScore = physicsScore;
@@ -20,33 +19,29 @@ class Student {
     }
 
     boolean hasPassed() {
-        return mathScore >= 50
-                && physicsScore >= 50
-                && chemistryScore >= 50;
+        return mathScore >= 50 && physicsScore >= 50 && chemistryScore >= 50;
     }
 }
 
 public class fi7 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
+        scanner.useLocale(Locale.US);
 
-        int n = sc.nextInt();
-
-        Student[] students = new Student[n];
+        int n = scanner.nextInt();
 
         for (int i = 0; i < n; i++) {
-            String name = sc.next();
-            int math = sc.nextInt();
-            int physics = sc.nextInt();
-            int chemistry = sc.nextInt();
+            String name = scanner.next();
+            int math = scanner.nextInt();
+            int physics = scanner.nextInt();
+            int chemistry = scanner.nextInt();
 
-            students[i] = new Student(name, math, physics, chemistry);
-        }
-
-        for (Student s : students) {
+            ExamStudent s = new ExamStudent(name, math, physics, chemistry);
             if (s.hasPassed()) {
-                System.out.println(s.name + " " + s.average());
+                System.out.printf(Locale.US, "%s %.1f%n", s.name, s.average());
             }
         }
+
+        scanner.close();
     }
 }
